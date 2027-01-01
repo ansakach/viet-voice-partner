@@ -19,7 +19,8 @@ export function buildSystemPrompt(
   moduleId: string,
   mode: "guided" | "free"
 ): string {
-  const mod = (curriculum as Module[]).find((m) => m.id === moduleId);
+  const modules = (curriculum as unknown as { modules: Module[] }).modules;
+  const mod = modules.find((m) => m.id === moduleId);
 
   if (!mod) {
     return `Bạn là một người bạn Việt Nam. Nói tiếng Việt đơn giản. Không bao giờ chuyển sang tiếng Anh.`;

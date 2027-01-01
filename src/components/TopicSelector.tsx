@@ -19,9 +19,8 @@ export default function TopicSelector({ onSelect }: TopicSelectorProps) {
     "VTN101"
   );
 
-  const modules = (curriculum as Module[]).filter(
-    (m) => m.course === activeCourse
-  );
+  const allModules = (curriculum as unknown as { modules: Module[] }).modules;
+  const modules = allModules.filter((m) => m.course === activeCourse);
 
   return (
     <div className="p-4">
