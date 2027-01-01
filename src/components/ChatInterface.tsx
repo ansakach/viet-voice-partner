@@ -91,7 +91,12 @@ export default function ChatInterface({
       });
 
       const data = await res.json();
-      let reply = data.reply || "Xin lỗi, tôi không hiểu.";
+      let reply = data.reply;
+      if (!reply) {
+        const detail = data.detail || data.error || "Unknown error";
+        console.error("API error detail:", detail);
+        reply = "Lỗi: " + detail;
+      }
 
       // Check for session end
       let errorSummary: string | null = null;

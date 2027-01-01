@@ -33,13 +33,18 @@ export default function ChatPage() {
         return;
       }
 
-      const { data: profileData } = await supabase
+      const { data: profileData, error: profileError } = await supabase
         .from("profiles")
         .select("full_name, role")
         .eq("id", user.id)
         .single();
 
-      setProfile(profileData);
+      if (profileError) {
+        console.warn("Profile query failed:", profileError.message);
+        setProfile({ full_name: "Student", role: "student" });
+      } else {
+        setProfile(profileData);
+      }
 
       // Get remaining weekly usage
       const res = await fetch("/api/usage");
