@@ -3,16 +3,15 @@ import curriculum from "@/data/curriculum.json";
 type Module = {
   id: string;
   title: string;
+  title_en: string;
   course: string;
-  topic: string;
+  chapter: number;
   persona: string;
+  persona_vi: string;
   grammar: string[];
-  vocabulary: string[];
-  sentencePatterns: string[];
-  tasks: {
-    guided: string[];
-    free: string;
-  };
+  vocabulary: Record<string, string[]>;
+  patterns: string[];
+  tasks: string[];
 };
 
 export function buildSystemPrompt(
@@ -26,14 +25,15 @@ export function buildSystemPrompt(
     return `Bạn là một người bạn Việt Nam. Nói tiếng Việt đơn giản. Không bao giờ chuyển sang tiếng Anh.`;
   }
 
-  const vocabList = mod.vocabulary.join(", ");
+  // Flatten vocabulary dict into a single list
+  const vocabList = Object.values(mod.vocabulary).flat().join(", ");
   const grammarList = mod.grammar.join("; ");
-  const patternList = mod.sentencePatterns.join("\n- ");
+  const patternList = mod.patterns.join("\n- ");
 
   let taskInstructions = "";
-  if (mode === "guided" && mod.tasks.guided.length > 0) {
-    const taskList = mod.tasks.guided
-      .map((t, i) => `${i + 1}. ${t}`)
+  if (mode === "guided" && mod.tasks.length > 0) {
+    const taskList = mod.tasks
+      .map((t: string, i: number) => `${i + 1}. ${t}`)
       .join("\n");
     taskInstructions = `
 ## Nhiệm vụ hướng dẫn
@@ -45,12 +45,11 @@ Khi sinh viên hoàn thành tất cả nhiệm vụ, kết thúc bằng: "[KẾT
   } else {
     taskInstructions = `
 ## Hội thoại tự do
-${mod.tasks.free}
-Nói chuyện tự nhiên về chủ đề "${mod.topic}".
+Nói chuyện tự nhiên về chủ đề "${mod.title_en}".
 Sau 8-10 lượt trao đổi, kết thúc bằng: "[KẾT THÚC]"`;
   }
 
-  return `Bạn là ${mod.persona}. Bạn đang nói chuyện với một sinh viên Mỹ đang học tiếng Việt ở trình độ sơ cấp.
+  return `Bạn là ${mod.persona_vi}. Bạn đang nói chuyện với một sinh viên Mỹ đang học tiếng Việt ở trình độ sơ cấp.
 
 ## Quy tắc bắt buộc
 1. CHỈ nói tiếng Việt. KHÔNG BAO GIỜ dùng tiếng Anh.
@@ -60,7 +59,7 @@ Sau 8-10 lượt trao đổi, kết thúc bằng: "[KẾT THÚC]"`;
 5. Khi sinh viên mắc lỗi, sửa lỗi bằng cách nhắc lại câu đúng một cách tự nhiên (recast).
 6. Theo dõi và ghi nhớ các lỗi để tóm tắt khi kết thúc.
 
-## Chủ đề: ${mod.topic}
+## Chủ đề: ${mod.title_en}
 ## Khóa học: ${mod.course === "VTN101" ? "VTN 101" : "VTN 102"}
 
 ## Từ vựng cho phép

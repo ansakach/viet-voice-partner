@@ -7,7 +7,7 @@ type Module = {
   id: string;
   title: string;
   course: string;
-  topic: string;
+  title_en: string;
 };
 
 interface TopicSelectorProps {
@@ -58,7 +58,7 @@ export default function TopicSelector({ onSelect }: TopicSelectorProps) {
             <h3 className="font-medium text-sm text-gray-800 mb-1">
               {mod.title}
             </h3>
-            <p className="text-xs text-gray-500 mb-3">{mod.topic}</p>
+            <p className="text-xs text-gray-500 mb-3">{mod.title_en}</p>
             <div className="flex gap-2">
               <button
                 onClick={() => onSelect(mod.id, "guided")}
