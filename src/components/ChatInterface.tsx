@@ -60,6 +60,23 @@ export default function ChatInterface({
   const ttsAbortRef = useRef<AbortController | null>(null);
   const lastTTSTime = useRef<number>(0);
 
+  function fallbackBrowserTTS(text: string) {
+    if (!("speechSynthesis" in window)) {
+      setPlayingAudio(false);
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "vi-VN";
+    utterance.rate = 0.9;
+    const voices = window.speechSynthesis.getVoices();
+    const viVoice = voices.find((v) => v.lang.startsWith("vi"));
+    if (viVoice) utterance.voice = viVoice;
+    utterance.onend = () => setPlayingAudio(false);
+    utterance.onerror = () => setPlayingAudio(false);
+    window.speechSynthesis.speak(utterance);
+  }
+
   async function playTTS(text: string) {
     // Enforce minimum 3s gap between TTS calls to avoid 429
     const now = Date.now();
@@ -77,6 +94,7 @@ export default function ChatInterface({
       audioRef.current.pause();
       audioRef.current = null;
     }
+    window.speechSynthesis?.cancel();
 
     setPlayingAudio(true);
     const controller = new AbortController();
@@ -92,14 +110,19 @@ export default function ChatInterface({
       });
 
       if (!res.ok) {
-        console.error("TTS error:", res.status);
-        setPlayingAudio(false);
+        console.warn("VieNeu TTS failed (" + res.status + "), using browser voice");
+        fallbackBrowserTTS(text);
         return;
       }
 
       const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
+      if (blob.size < 100) {
+        console.warn("VieNeu returned empty audio, using browser voice");
+        fallbackBrowserTTS(text);
+        return;
+      }
 
+      const url = URL.createObjectURL(blob);
       const audio = new Audio(url);
       audioRef.current = audio;
       audio.onended = () => {
@@ -107,20 +130,21 @@ export default function ChatInterface({
         URL.revokeObjectURL(url);
       };
       audio.onerror = () => {
-        console.error("Audio playback error");
-        setPlayingAudio(false);
+        console.warn("Audio playback error, using browser voice");
         URL.revokeObjectURL(url);
+        fallbackBrowserTTS(text);
       };
-      audio.play().catch((err) => {
-        console.error("Audio play failed:", err);
-        setPlayingAudio(false);
+      audio.play().catch(() => {
         URL.revokeObjectURL(url);
+        fallbackBrowserTTS(text);
       });
     } catch (error) {
       if ((error as Error).name !== "AbortError") {
-        console.error("TTS error:", error);
+        console.warn("TTS fetch failed, using browser voice");
+        fallbackBrowserTTS(text);
+      } else {
+        setPlayingAudio(false);
       }
-      setPlayingAudio(false);
     }
   }
 
