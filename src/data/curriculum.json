@@ -1,0 +1,781 @@
+{
+  "course": "VTN 101 + VTN 102: Elementary Vietnamese I & II",
+  "proficiency": "ACTFL Novice Low → Novice High",
+  "textbook": "Let's Speak Vietnamese (Lê Phạm Thuý-Kim & Nguyễn Bích Thuận, 2007)",
+  "modules": [
+    {
+      "id": "m1",
+      "course": "VTN101",
+      "title": "Chào hỏi và làm quen",
+      "title_en": "Greeting and Getting Acquainted",
+      "chapter": 1,
+      "persona": "classmate",
+      "persona_vi": "bạn cùng lớp",
+      "tasks": [
+        "Greet someone",
+        "Ask and give names",
+        "Introduce oneself and others",
+        "Ask country of origin",
+        "Use terms of address"
+      ],
+      "vocabulary": {
+        "greetings": ["chào", "xin chào", "xin lỗi", "cảm ơn"],
+        "pronouns_address": ["tôi", "anh", "chị", "em", "ông", "bà", "cô", "thầy"],
+        "identity": ["tên", "họ", "họ tên", "người", "nước", "gốc"],
+        "phrases": ["tên tôi là", "còn anh/chị", "rất vui được gặp", "xin giới thiệu", "đây là"],
+        "countries": ["Việt Nam", "Mỹ", "Pháp", "Anh", "Nhật", "Trung Quốc", "Hàn Quốc", "Úc", "Thái Lan", "Lào", "Cam-pu-chia"],
+        "misc": ["của", "là", "gì", "nào", "phải không", "vâng", "dạ", "không", "ạ", "thưa", "và", "với"]
+      },
+      "grammar": [
+        "Indicating possession with của",
+        "Asking questions with nào",
+        "Confirming with phải không",
+        "Terms of address usage",
+        "Negation with không phải là"
+      ],
+      "patterns": [
+        "Tên [person] là gì?",
+        "[Person] là người nước nào?",
+        "Tôi là người [country].",
+        "[Statement], phải không?",
+        "Chào [term of address]!"
+      ]
+    },
+    {
+      "id": "m2",
+      "course": "VTN101",
+      "title": "Thông tin cá nhân",
+      "title_en": "Personal Information",
+      "chapter": 2,
+      "persona": "classmate",
+      "persona_vi": "bạn cùng lớp",
+      "tasks": [
+        "State occupation and place of study/work",
+        "Ask and state place of residence",
+        "Ask and tell age",
+        "Count numbers 1-30",
+        "Ask and give addresses and phone numbers"
+      ],
+      "vocabulary": {
+        "occupations": ["sinh viên", "giáo viên", "bác sĩ", "kỹ sư", "thư ký", "luật sư"],
+        "places": ["trường", "bệnh viện", "nhà thương", "cơ quan", "công ty", "văn phòng", "bưu điện"],
+        "residence": ["ở", "nhà", "đường", "số", "thành phố", "quận"],
+        "numbers": ["một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười", "mười một", "hai mươi", "ba mươi"],
+        "misc": ["tuổi", "bao nhiêu", "mấy", "địa chỉ", "điện thoại", "số điện thoại", "làm", "làm việc", "học", "dạy"]
+      },
+      "grammar": [
+        "Using ở as verb and preposition",
+        "Confirming with có...phải không?",
+        "Asking quantity with bao nhiêu and mấy",
+        "Negation with không"
+      ],
+      "patterns": [
+        "[Person] bao nhiêu tuổi?",
+        "[Person] ở đâu?",
+        "[Person] làm nghề gì?",
+        "Số điện thoại của [person] là gì?"
+      ]
+    },
+    {
+      "id": "m3",
+      "course": "VTN101",
+      "title": "Môn học, giờ giấc, và thời khóa biểu",
+      "title_en": "Subjects, Times, and Schedules",
+      "chapter": 3,
+      "persona": "classmate",
+      "persona_vi": "bạn cùng lớp",
+      "tasks": [
+        "Use numbers 31-100",
+        "Ask the time and take leave",
+        "Greet the Vietnamese way",
+        "Talk about daily activities"
+      ],
+      "vocabulary": {
+        "time": ["giờ", "phút", "sáng", "trưa", "chiều", "tối", "mấy giờ", "bây giờ", "lúc"],
+        "activities": ["đi học", "đi làm", "ăn sáng", "ăn trưa", "ăn tối", "ngủ", "dậy", "tập thể dục", "đi mua sắm", "xem ti vi", "làm bài tập", "đọc sách"],
+        "subjects": ["tiếng Việt", "lịch sử", "toán", "văn học", "khoa học"],
+        "misc": ["rồi", "xong", "sẽ", "đi", "về", "từ...đến"]
+      },
+      "grammar": [
+        "Asking and telling time",
+        "Using the verb đi",
+        "Future tense with sẽ",
+        "Time expressions for future and past"
+      ],
+      "patterns": [
+        "Bây giờ là mấy giờ?",
+        "[Person] đi [activity] lúc mấy giờ?",
+        "Sáng mai tôi sẽ [activity]."
+      ]
+    },
+    {
+      "id": "m4",
+      "course": "VTN101",
+      "title": "Đời sống sinh viên",
+      "title_en": "Student Life",
+      "chapter": 4,
+      "persona": "classmate",
+      "persona_vi": "bạn cùng lớp",
+      "tasks": [
+        "Count numbers 101-10000",
+        "Talk about subjects of study",
+        "Give information about self",
+        "Talk about past, present, and future events"
+      ],
+      "vocabulary": {
+        "study": ["năm thứ nhất", "năm thứ hai", "tốt nghiệp", "ngành", "chuyên ngành", "lớp", "môn", "kỳ", "học kỳ"],
+        "time_words": ["hôm nay", "hôm qua", "ngày mai", "tuần trước", "tuần sau", "tháng", "năm", "bao giờ", "khi nào", "lúc"],
+        "misc": ["đấy", "đó", "hồi nào", "nữa"]
+      },
+      "grammar": [
+        "Personal pronouns in depth",
+        "Using đấy/đó for friendly questions",
+        "Using bao giờ, khi nào, mấy giờ",
+        "Past time with hồi nào, khi nào"
+      ],
+      "patterns": [
+        "[Person] học năm thứ mấy?",
+        "Bao giờ [person] tốt nghiệp?",
+        "[Person] học ngành gì?"
+      ]
+    },
+    {
+      "id": "m5",
+      "course": "VTN101",
+      "title": "Ôn tập 1",
+      "title_en": "Review 1",
+      "chapter": 5,
+      "persona": "classmate",
+      "persona_vi": "bạn cùng lớp",
+      "tasks": ["Review chapters 1-4"],
+      "vocabulary": {},
+      "grammar": [],
+      "patterns": []
+    },
+    {
+      "id": "m6",
+      "course": "VTN101",
+      "title": "Gia đình và họ hàng",
+      "title_en": "Family and Relatives",
+      "chapter": 6,
+      "persona": "friend",
+      "persona_vi": "bạn thân",
+      "tasks": [
+        "Talk about families and relatives",
+        "Inquire about marital status",
+        "Express concerns"
+      ],
+      "vocabulary": {
+        "family": ["bố", "mẹ", "anh", "chị", "em", "con", "ông", "bà", "cô", "dì", "chú", "bác", "cháu", "vợ", "chồng"],
+        "marital": ["lập gia đình", "kết hôn", "độc thân", "có gia đình"],
+        "misc": ["đứa", "người", "mấy", "bao nhiêu", "đã", "chưa", "rồi", "bị", "đỡ", "khỏi", "hết"]
+      },
+      "grammar": [
+        "Using classifiers đứa, người",
+        "Past action with đã...chưa?",
+        "Adjective questions with có + ADJ + không?",
+        "Health expressions with bị, đỡ, khỏi, hết"
+      ],
+      "patterns": [
+        "Gia đình [person] có mấy người?",
+        "[Person] đã lập gia đình chưa?",
+        "[Person] có mấy anh chị em?"
+      ]
+    },
+    {
+      "id": "m7",
+      "course": "VTN101",
+      "title": "Sở thích và giải trí",
+      "title_en": "Hobbies and Pastimes",
+      "chapter": 7,
+      "persona": "friend",
+      "persona_vi": "bạn thân",
+      "tasks": [
+        "Talk about habits and pastimes",
+        "Express likes and dislikes",
+        "Express time frequencies",
+        "Express capability"
+      ],
+      "vocabulary": {
+        "hobbies": ["thích", "không thích", "ghét", "yêu", "muốn", "hay", "thường", "luôn luôn", "ít khi", "không bao giờ"],
+        "activities": ["đọc sách", "nghe nhạc", "xem phim", "chơi thể thao", "bơi", "chạy", "nấu ăn", "du lịch", "chụp ảnh", "vẽ"],
+        "frequency": ["mỗi ngày", "mỗi tuần", "thỉnh thoảng", "thường xuyên"],
+        "misc": ["rất", "lắm", "được", "không được", "giỏi", "dở"]
+      },
+      "grammar": [
+        "Adjective questions with có + ADJ + không?",
+        "Activity questions with VERB + có ADJ không?",
+        "Using rất and lắm with adjectives",
+        "Capability with được không and được"
+      ],
+      "patterns": [
+        "[Person] thích làm gì?",
+        "[Person] có thích [activity] không?",
+        "[Person] [activity] có giỏi không?",
+        "[Person] có biết [activity] không?"
+      ]
+    },
+    {
+      "id": "m8",
+      "course": "VTN101",
+      "title": "Con người: Ngoại hình",
+      "title_en": "People: Physical Appearance",
+      "chapter": 8,
+      "persona": "friend",
+      "persona_vi": "bạn thân",
+      "tasks": [
+        "Describe physical appearance",
+        "Express duration of time",
+        "Find out reasons",
+        "State the purpose"
+      ],
+      "vocabulary": {
+        "appearance": ["cao", "thấp", "mập", "ốm", "gầy", "đẹp", "xấu", "trẻ", "già", "tóc", "mắt", "mũi"],
+        "descriptors": ["dài", "ngắn", "đen", "trắng", "nâu", "vàng", "xanh", "đỏ"],
+        "misc": ["ai", "như thế nào", "để làm gì", "bao lâu", "bao lâu rồi", "để"]
+      },
+      "grammar": [
+        "Using interrogative ai",
+        "Description with như thế nào?",
+        "Purpose with để làm gì",
+        "Duration with bao lâu"
+      ],
+      "patterns": [
+        "[Person] trông như thế nào?",
+        "[Person] cao bao nhiêu?",
+        "Ai là người [description]?"
+      ]
+    },
+    {
+      "id": "m9",
+      "course": "VTN101",
+      "title": "Con người: Tính cách",
+      "title_en": "People: Qualities and Character",
+      "chapter": 9,
+      "persona": "friend",
+      "persona_vi": "bạn thân",
+      "tasks": [
+        "Describe qualities",
+        "Indicate contrasts",
+        "Make comparisons",
+        "Express opinions"
+      ],
+      "vocabulary": {
+        "character": ["tốt", "xấu", "vui", "buồn", "hiền", "dữ", "thông minh", "chăm chỉ", "lười", "tử tế", "thân thiện"],
+        "comparison": ["hơn", "như", "nhất", "bằng", "còn...thì"],
+        "misc": ["thấy", "nghĩ", "theo"]
+      },
+      "grammar": [
+        "Opinion with thấy như thế nào?",
+        "Comparisons with hơn, như",
+        "Contrast with còn...thì",
+        "Superlative with nhất"
+      ],
+      "patterns": [
+        "[Person] thấy [X] như thế nào?",
+        "[A] [adj] hơn [B].",
+        "[A] [adj] nhất."
+      ]
+    },
+    {
+      "id": "m10",
+      "course": "VTN101",
+      "title": "Ôn tập 2",
+      "title_en": "Review 2",
+      "chapter": 10,
+      "persona": "classmate",
+      "persona_vi": "bạn cùng lớp",
+      "tasks": ["Review chapters 6-9"],
+      "vocabulary": {},
+      "grammar": [],
+      "patterns": []
+    },
+    {
+      "id": "m11",
+      "course": "VTN101",
+      "title": "Đồ vật",
+      "title_en": "Things and Possessions",
+      "chapter": 11,
+      "persona": "roommate",
+      "persona_vi": "bạn cùng phòng",
+      "tasks": [
+        "Ask how to say something in Vietnamese",
+        "Describe things",
+        "Indicate locations",
+        "Ask about quantity",
+        "Use classifiers"
+      ],
+      "vocabulary": {
+        "classifiers": ["cái", "con", "chiếc", "quyển", "cuốn", "tờ", "bức", "đôi"],
+        "objects": ["bàn", "ghế", "sách", "vở", "bút", "máy tính", "điện thoại", "cửa", "cửa sổ", "tường", "đèn"],
+        "locations": ["trên", "dưới", "trong", "ngoài", "trước", "sau", "bên cạnh", "giữa"],
+        "misc": ["cho", "cho phép", "được phép", "mượn"]
+      },
+      "grammar": [
+        "Using classifiers",
+        "Using cho (allow / to and for)",
+        "Emphasis on object instead of subject"
+      ],
+      "patterns": [
+        "Cái này là cái gì?",
+        "[Thing] ở đâu?",
+        "Cho tôi mượn [thing] được không?"
+      ]
+    },
+    {
+      "id": "m12",
+      "course": "VTN101",
+      "title": "Đi mua sắm",
+      "title_en": "At the Shop",
+      "chapter": 12,
+      "persona": "shopkeeper",
+      "persona_vi": "người bán hàng",
+      "tasks": [
+        "Ask to see merchandise",
+        "Ask for and tell price",
+        "Bargain",
+        "Use classifiers appropriately"
+      ],
+      "vocabulary": {
+        "shopping": ["mua", "bán", "giá", "bao nhiêu tiền", "đắt", "rẻ", "mắc", "tiền", "đồng", "trả giá", "bớt"],
+        "items": ["áo", "quần", "giày", "dép", "nón", "mũ", "túi", "ví"],
+        "numbers_large": ["trăm", "nghìn", "ngàn", "triệu", "nửa", "rưỡi"],
+        "misc": ["cho xem", "cái này", "cái kia", "để", "xin"]
+      },
+      "grammar": [
+        "Asking and giving prices",
+        "Using nửa, rưỡi",
+        "Using để to let someone do something",
+        "Direct and indirect speech"
+      ],
+      "patterns": [
+        "Cái này bao nhiêu tiền?",
+        "Bớt cho tôi đi!",
+        "Cho tôi xem [thing]."
+      ]
+    },
+    {
+      "id": "m13",
+      "course": "VTN101",
+      "title": "Nhà cửa",
+      "title_en": "Houses",
+      "chapter": 13,
+      "persona": "landlord",
+      "persona_vi": "chủ nhà",
+      "tasks": [
+        "Describe rooms and houses",
+        "Ask distance and duration",
+        "Rent a place"
+      ],
+      "vocabulary": {
+        "house": ["nhà", "phòng", "phòng ngủ", "phòng khách", "phòng bếp", "phòng tắm", "sân", "vườn", "tầng", "lầu"],
+        "furniture": ["giường", "tủ", "bàn", "ghế", "kệ", "gương", "rèm"],
+        "distance": ["gần", "xa", "bao xa", "cách", "km", "mất"],
+        "rental": ["thuê", "cho thuê", "tiền thuê", "tháng", "hợp đồng"]
+      },
+      "grammar": [
+        "Using có (have / there is)",
+        "Asking distance with bao xa",
+        "Time spent with mất"
+      ],
+      "patterns": [
+        "Nhà [person] có mấy phòng?",
+        "Từ đây đến [place] bao xa?",
+        "Phòng này bao nhiêu tiền một tháng?"
+      ]
+    },
+    {
+      "id": "m14",
+      "course": "VTN101",
+      "title": "Phương tiện giao thông",
+      "title_en": "Modes of Transport",
+      "chapter": 14,
+      "persona": "local_guide",
+      "persona_vi": "người dẫn đường",
+      "tasks": [
+        "Talk about transport",
+        "Ask and give directions",
+        "Express time sequences",
+        "Express imperatives",
+        "Talk about past experiences"
+      ],
+      "vocabulary": {
+        "transport": ["xe buýt", "xe máy", "xe đạp", "xe ô tô", "taxi", "máy bay", "tàu", "xe lửa", "đi bộ"],
+        "directions": ["rẽ", "quẹo", "trái", "phải", "thẳng", "đi thẳng", "qua", "đến", "ngã tư", "ngã ba"],
+        "misc": ["bằng gì", "đi bằng", "hãy", "đừng", "đi", "bao giờ chưa", "lần nào chưa", "cảm ơn", "không có gì", "không có chi"]
+      },
+      "grammar": [
+        "Transport with bằng gì?",
+        "Imperatives: đi, hãy, đừng",
+        "Experience with bao giờ chưa"
+      ],
+      "patterns": [
+        "[Person] đi bằng gì?",
+        "Đi [direction] rồi rẽ [left/right].",
+        "[Person] đã đi [place] bao giờ chưa?"
+      ]
+    },
+    {
+      "id": "m15",
+      "course": "VTN102",
+      "title": "Phát âm, đánh máy, và đọc",
+      "title_en": "Pronunciation, Typing & Reading",
+      "chapter": null,
+      "persona": "tutor",
+      "persona_vi": "gia sư",
+      "tasks": [
+        "Review pronunciation and tones",
+        "Practice typing Vietnamese",
+        "Read short passages"
+      ],
+      "vocabulary": {},
+      "grammar": [],
+      "patterns": []
+    },
+    {
+      "id": "m16",
+      "course": "VTN102",
+      "title": "Làm quen / Nhà cửa",
+      "title_en": "Getting Acquainted / Housing",
+      "chapter": null,
+      "persona": "neighbor",
+      "persona_vi": "hàng xóm",
+      "tasks": [
+        "Discuss housing and living situations",
+        "Compare urban and rural life"
+      ],
+      "vocabulary": {
+        "housing": ["căn hộ", "chung cư", "nhà phố", "biệt thự", "phòng trọ", "ký túc xá", "khu phố", "làng", "thành thị", "nông thôn"],
+        "misc": ["thuê", "mua", "giá", "tiện nghi", "yên tĩnh", "ồn ào", "rộng", "hẹp", "đông", "vắng"]
+      },
+      "grammar": [],
+      "patterns": [
+        "[Person] ở nhà hay chung cư?",
+        "Khu này có yên tĩnh không?"
+      ]
+    },
+    {
+      "id": "m17",
+      "course": "VTN102",
+      "title": "Đi chợ",
+      "title_en": "Go to the Market",
+      "chapter": 16,
+      "persona": "vendor",
+      "persona_vi": "người bán hàng ở chợ",
+      "tasks": [
+        "Ask and give advice",
+        "Negotiate prices",
+        "Give instructions",
+        "Use units of measurement"
+      ],
+      "vocabulary": {
+        "market": ["chợ", "siêu thị", "cửa hàng", "tiệm", "mua", "bán", "trả giá"],
+        "food": ["thịt", "cá", "tôm", "gà", "bò", "heo", "rau", "rau muống", "cà chua", "hành", "tỏi", "ớt", "gạo", "mì"],
+        "fruit": ["trái cây", "hoa quả", "cam", "chuối", "xoài", "dưa hấu", "ổi", "mận", "táo", "nho"],
+        "units": ["ký", "gram", "lít", "lon", "chai", "gói", "bó", "trái", "quả", "con"],
+        "misc": ["tươi", "ngon", "dở", "mới", "cũ", "mới...thì", "cứ"]
+      },
+      "grammar": [
+        "Restriction with mới + VERB",
+        "Pluralizing ai, gì, đâu",
+        "Exhorting with cứ + VERB"
+      ],
+      "patterns": [
+        "[Food] bao nhiêu một ký?",
+        "Cho tôi [quantity] [unit] [food].",
+        "Cái này có tươi không?"
+      ]
+    },
+    {
+      "id": "m18",
+      "course": "VTN102",
+      "title": "Tết",
+      "title_en": "Tết (Lunar New Year)",
+      "chapter": null,
+      "persona": "elder_relative",
+      "persona_vi": "người lớn trong gia đình",
+      "tasks": [
+        "Discuss Tết traditions",
+        "Talk about holiday preparations",
+        "Exchange New Year greetings"
+      ],
+      "vocabulary": {
+        "tet": ["Tết", "Tết Nguyên Đán", "năm mới", "giao thừa", "mùng một", "mùng hai", "mùng ba"],
+        "traditions": ["chúc mừng năm mới", "lì xì", "bao lì xì", "chúc Tết", "đi Tết", "thăm", "mừng tuổi"],
+        "food_tet": ["bánh chưng", "bánh tét", "mứt", "dưa hành", "giò", "chả"],
+        "decorations": ["hoa mai", "hoa đào", "cây quất", "câu đối", "pháo"],
+        "misc": ["truyền thống", "phong tục", "tập quán", "cúng", "ông bà", "tổ tiên"]
+      },
+      "grammar": [],
+      "patterns": [
+        "Chúc mừng năm mới!",
+        "Tết ở [place] có gì đặc biệt?",
+        "Gia đình [person] ăn Tết như thế nào?"
+      ]
+    },
+    {
+      "id": "m19",
+      "course": "VTN102",
+      "title": "Thức ăn và nấu ăn",
+      "title_en": "Food & Cooking & Restaurant",
+      "chapter": 17,
+      "persona": "waiter",
+      "persona_vi": "phục vụ nhà hàng",
+      "tasks": [
+        "Request and obtain information about food",
+        "Discuss choice of food",
+        "Order food in a restaurant"
+      ],
+      "vocabulary": {
+        "restaurant": ["nhà hàng", "quán ăn", "tiệm ăn", "thực đơn", "gọi món", "phục vụ", "tính tiền"],
+        "dishes": ["phở", "bún", "cơm", "mì", "bánh mì", "chả giò", "gỏi cuốn", "canh", "xào", "chiên", "nướng", "hấp", "luộc"],
+        "tastes": ["ngon", "dở", "mặn", "ngọt", "chua", "cay", "đắng", "béo", "nhạt"],
+        "drinks": ["nước", "trà", "cà phê", "nước cam", "bia", "sữa", "nước dừa"],
+        "cooking": ["nấu", "xào", "chiên", "nướng", "hấp", "luộc", "thái", "cắt", "trộn"],
+        "misc": ["đĩa", "bát", "chén", "đũa", "muỗng", "thìa", "ly", "cốc", "tùy", "thử"]
+      },
+      "grammar": [
+        "Using gì after a noun",
+        "Two-clause sentences",
+        "Using đừng in patterns",
+        "Structures: tùy, thế nào/sao cũng được, VERB + thử xem"
+      ],
+      "patterns": [
+        "Cho tôi xem thực đơn.",
+        "Món này có cay không?",
+        "[Person] muốn gọi món gì?",
+        "Tính tiền cho tôi."
+      ]
+    },
+    {
+      "id": "m20",
+      "course": "VTN102",
+      "title": "Ôn tập giữa kỳ",
+      "title_en": "Midterm Review",
+      "chapter": null,
+      "persona": "tutor",
+      "persona_vi": "gia sư",
+      "tasks": ["Review modules 15-19"],
+      "vocabulary": {},
+      "grammar": [],
+      "patterns": []
+    },
+    {
+      "id": "m21",
+      "course": "VTN102",
+      "title": "Điện thoại",
+      "title_en": "Telephones",
+      "chapter": 18,
+      "persona": "friend_on_phone",
+      "persona_vi": "bạn gọi điện",
+      "tasks": [
+        "Make and answer phone calls",
+        "Leave messages",
+        "Make requests",
+        "Set up appointments"
+      ],
+      "vocabulary": {
+        "phone": ["gọi điện", "gọi điện thoại", "bắt máy", "nghe máy", "nhắn tin", "tin nhắn", "số điện thoại"],
+        "messages": ["nhắn", "nói lại", "gọi lại", "chờ", "đợi", "xong", "bận", "rảnh"],
+        "misc": ["nhờ", "giúp", "hẹn", "gặp"]
+      },
+      "grammar": [
+        "Completion with xong",
+        "Questions with có gì/ai/đâu...không",
+        "Asking favors with nhờ"
+      ],
+      "patterns": [
+        "A lô, cho tôi nói chuyện với [person].",
+        "[Person] có rảnh không?",
+        "Nhờ [person] nhắn lại cho tôi."
+      ]
+    },
+    {
+      "id": "m22",
+      "course": "VTN102",
+      "title": "Sức khỏe",
+      "title_en": "Health",
+      "chapter": null,
+      "persona": "doctor",
+      "persona_vi": "bác sĩ",
+      "tasks": [
+        "Describe symptoms and illness",
+        "Talk about health and wellness",
+        "Visit a doctor"
+      ],
+      "vocabulary": {
+        "body": ["đầu", "mắt", "mũi", "miệng", "tai", "cổ", "vai", "tay", "chân", "bụng", "lưng", "ngực"],
+        "symptoms": ["đau", "nhức", "sốt", "ho", "sổ mũi", "chóng mặt", "buồn nôn", "mệt", "yếu"],
+        "medical": ["bác sĩ", "bệnh viện", "phòng khám", "thuốc", "uống thuốc", "khám bệnh", "nghỉ ngơi"],
+        "misc": ["bị", "khỏe", "ốm", "bệnh", "khỏi", "hết", "đỡ", "nặng", "nhẹ"]
+      },
+      "grammar": [],
+      "patterns": [
+        "[Person] bị đau ở đâu?",
+        "Tôi bị [symptom].",
+        "[Person] có khỏe không?",
+        "Bác sĩ nói [person] phải [action]."
+      ]
+    },
+    {
+      "id": "m23",
+      "course": "VTN102",
+      "title": "Thời tiết",
+      "title_en": "Weather",
+      "chapter": null,
+      "persona": "local_friend",
+      "persona_vi": "bạn địa phương",
+      "tasks": [
+        "Discuss weather and climate",
+        "Talk about seasons",
+        "Plan activities based on weather"
+      ],
+      "vocabulary": {
+        "weather": ["thời tiết", "nóng", "lạnh", "mát", "ấm", "mưa", "nắng", "gió", "bão", "sương mù", "ẩm"],
+        "seasons": ["mùa", "mùa xuân", "mùa hè", "mùa thu", "mùa đông", "mùa mưa", "mùa khô"],
+        "temperature": ["nhiệt độ", "độ", "cao", "thấp"],
+        "misc": ["trời", "hôm nay", "ngày mai", "dự báo"]
+      },
+      "grammar": [],
+      "patterns": [
+        "Hôm nay trời thế nào?",
+        "Ở [place] mùa này có nóng không?",
+        "Ngày mai trời có mưa không?"
+      ]
+    },
+    {
+      "id": "m24",
+      "course": "VTN102",
+      "title": "Quần áo và phong cách",
+      "title_en": "Clothes and Styles",
+      "chapter": null,
+      "persona": "fashion_friend",
+      "persona_vi": "bạn đi mua đồ",
+      "tasks": [
+        "Describe clothing",
+        "Talk about fashion and style",
+        "Shop for clothes"
+      ],
+      "vocabulary": {
+        "clothes": ["áo", "quần", "váy", "đầm", "áo dài", "áo sơ mi", "áo khoác", "quần jean", "quần tây"],
+        "accessories": ["giày", "dép", "nón", "mũ", "kính", "túi xách", "đồng hồ", "vòng tay"],
+        "colors": ["đỏ", "xanh lá", "xanh dương", "vàng", "trắng", "đen", "nâu", "hồng", "tím", "cam"],
+        "sizes": ["nhỏ", "vừa", "lớn", "rộng", "chật", "dài", "ngắn"],
+        "misc": ["mặc", "mang", "đeo", "thử", "vừa", "hợp", "đẹp", "phong cách", "thời trang"]
+      },
+      "grammar": [],
+      "patterns": [
+        "[Person] mặc gì?",
+        "Cho tôi thử cái [item] này.",
+        "Cái này có vừa không?",
+        "Màu [color] có hợp với tôi không?"
+      ]
+    },
+    {
+      "id": "m25",
+      "course": "VTN102",
+      "title": "Ôn tập mua sắm",
+      "title_en": "Shopping Review",
+      "chapter": null,
+      "persona": "shopkeeper",
+      "persona_vi": "người bán hàng",
+      "tasks": ["Review shopping-related modules"],
+      "vocabulary": {},
+      "grammar": [],
+      "patterns": []
+    },
+    {
+      "id": "m26",
+      "course": "VTN102",
+      "title": "Khách sạn",
+      "title_en": "At the Hotel",
+      "chapter": 19,
+      "persona": "hotel_staff",
+      "persona_vi": "nhân viên khách sạn",
+      "tasks": [
+        "Check in and out",
+        "Report problems in room",
+        "Ask for things needed",
+        "Inquire about services"
+      ],
+      "vocabulary": {
+        "hotel": ["khách sạn", "phòng", "đặt phòng", "nhận phòng", "trả phòng", "chìa khóa", "thang máy", "lễ tân"],
+        "amenities": ["wifi", "điều hòa", "nóng lạnh", "khăn", "xà phòng", "giặt", "ủi"],
+        "problems": ["hỏng", "bị hỏng", "không hoạt động", "bẩn", "ồn"],
+        "misc": ["đều", "nếu", "thì", "dịch vụ", "bao gồm"]
+      },
+      "grammar": [
+        "Using đều for emphasis",
+        "Conditional with nếu",
+        "Review of thì"
+      ],
+      "patterns": [
+        "Tôi muốn đặt phòng.",
+        "Phòng này có [amenity] không?",
+        "[Thing] bị hỏng rồi."
+      ]
+    },
+    {
+      "id": "m27",
+      "course": "VTN102",
+      "title": "Ôn tập cuối kỳ",
+      "title_en": "Final Review",
+      "chapter": null,
+      "persona": "tutor",
+      "persona_vi": "gia sư",
+      "tasks": ["Review all VTN 102 modules"],
+      "vocabulary": {},
+      "grammar": [],
+      "patterns": []
+    }
+  ],
+  "all_grammar_points": [
+    "Indicating possession with của",
+    "Asking questions with nào",
+    "Confirming with phải không",
+    "Terms of address (ông, bà, cô, thầy, anh, chị, em)",
+    "Negation with không / không phải là",
+    "Using ở as verb and preposition",
+    "Asking quantity with bao nhiêu and mấy",
+    "Asking and telling time",
+    "Using the verb đi",
+    "Future tense with sẽ",
+    "Personal pronouns",
+    "Friendly questions with đấy/đó",
+    "Time words: bao giờ, khi nào, mấy giờ",
+    "Past time: hồi nào, khi nào, lúc",
+    "Classifiers: đứa, người, cái, con, chiếc, quyển",
+    "Past action: đã...chưa?",
+    "Adjective questions: có + ADJ + không?",
+    "Health expressions: bị, đỡ, khỏi, hết",
+    "Capability: được không, được",
+    "Using rất and lắm",
+    "Interrogative ai",
+    "Description: như thế nào?",
+    "Purpose: để làm gì",
+    "Duration: bao lâu",
+    "Opinion: thấy như thế nào?",
+    "Comparisons: hơn, như, nhất",
+    "Contrast: còn...thì",
+    "Using cho (allow / to and for)",
+    "Asking prices and bargaining",
+    "Using nửa, rưỡi",
+    "Direct and indirect speech",
+    "Using có (have / there is)",
+    "Distance: bao xa",
+    "Time spent: mất",
+    "Transport: bằng gì?",
+    "Imperatives: đi, hãy, đừng",
+    "Experience: bao giờ chưa / lần nào chưa",
+    "Restriction: mới + VERB",
+    "Pluralizing ai, gì, đâu",
+    "Exhorting: cứ + VERB",
+    "Using gì after a noun",
+    "Two-clause sentences",
+    "Structures: tùy, thế nào/sao cũng được",
+    "Completion: xong",
+    "Asking favors: nhờ",
+    "Emphasis: đều",
+    "Conditional: nếu...thì"
+  ]
+}
