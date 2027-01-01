@@ -16,6 +16,12 @@ type Message = {
   content: string;
 };
 
+const VOICES: Record<string, { id: string; label: string }> = {
+  hanoi: { id: "ban-mai", label: "Hà Nội" },
+  saigon: { id: "tuong-vy", label: "Sài Gòn" },
+  hue: { id: "linh-bang", label: "Huế" },
+};
+
 export default function ChatInterface({
   moduleId,
   mode,
@@ -26,58 +32,75 @@ export default function ChatInterface({
   const [inputText, setInputText] = useState("");
   const [loading, setLoading] = useState(false);
   const [playingAudio, setPlayingAudio] = useState(false);
+  const [selectedAccent, setSelectedAccent] = useState("hanoi");
   const [sessionSeconds, setSessionSeconds] = useState(0);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const systemPrompt = buildSystemPrompt(moduleId, mode);
 
-  // Auto-scroll to bottom
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  // Session timer
   useEffect(() => {
     timerRef.current = setInterval(() => {
       setSessionSeconds((prev) => prev + 1);
     }, 1000);
-
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
   }, []);
 
-  // Start conversation
   useEffect(() => {
     sendMessage("Xin chào!", true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  function cleanTextForTTS(text: string): string {
-    // Remove emojis and symbols
-    let cleaned = text.replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F1E0}-\u{1F1FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{FE00}-\u{FE0F}\u{1F900}-\u{1F9FF}\u{1FA00}-\u{1FA6F}\u{1FA70}-\u{1FAFF}\u{200D}\u{20E3}]/gu, "");
-    // Remove markdown-style formatting
-    cleaned = cleaned.replace(/[*_~`#]/g, "");
-    // Remove dashes used as bullets or separators (but keep hyphens in words)
-    cleaned = cleaned.replace(/\s[-–—]\s/g, ", ");
-    cleaned = cleaned.replace(/^[-–—]\s/gm, "");
-    // Clean up extra spaces
-    cleaned = cleaned.replace(/\s{2,}/g, " ").trim();
-    return cleaned;
-  }
-
-  function playTTS(text: string) {
-    if (!("speechSynthesis" in window)) {
-      return;
-    }
+  async function playTTS(text: string) {
     setPlayingAudio(true);
-    const cleaned = cleanTextForTTS(text);
-    const utterance = new SpeechSynthesisUtterance(cleaned);
-    utterance.lang = "vi-VN";
-    utterance.rate = 0.85;
-    utterance.onend = () => setPlayingAudio(false);
-    utterance.onerror = () => setPlayingAudio(false);
-    speechSynthesis.speak(utterance);
+    try {
+      const voice = VOICES[selectedAccent]?.id || "ban-mai";
+      const res = await fetch("/api/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, voice }),
+      });
+
+      if (!res.ok) {
+        console.error("TTS error:", res.status);
+        setPlayingAudio(false);
+        return;
+      }
+
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
+
+      const audio = new Audio(url);
+      audioRef.current = audio;
+      audio.onended = () => {
+        setPlayingAudio(false);
+        URL.revokeObjectURL(url);
+      };
+      audio.onerror = () => {
+        console.error("Audio playback error");
+        setPlayingAudio(false);
+        URL.revokeObjectURL(url);
+      };
+      audio.play().catch((err) => {
+        console.error("Audio play failed:", err);
+        setPlayingAudio(false);
+        URL.revokeObjectURL(url);
+      });
+    } catch (error) {
+      console.error("TTS error:", error);
+      setPlayingAudio(false);
+    }
   }
 
   async function sendMessage(text: string, isFirst = false) {
@@ -112,10 +135,8 @@ export default function ChatInterface({
         reply = "Lỗi: " + detail;
       }
 
-      // Check for session end
       let errorSummary: string | null = null;
       if (reply.includes("[KẾT THÚC]")) {
-        // Extract error summary if present
         const errorMatch = reply.match(/\[LỖI\]([\s\S]*?)\[\/LỖI\]/);
         if (errorMatch) {
           errorSummary = errorMatch[1].trim();
@@ -129,7 +150,6 @@ export default function ChatInterface({
         ]);
         playTTS(reply);
 
-        // Save usage
         await fetch("/api/usage", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -159,9 +179,11 @@ export default function ChatInterface({
 
   function handleEndSession() {
     if (timerRef.current) clearInterval(timerRef.current);
-    speechSynthesis.cancel();
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+    }
 
-    // Save usage
     fetch("/api/usage", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -186,19 +208,40 @@ export default function ChatInterface({
   return (
     <>
       {/* Header */}
-      <div className="bg-white border-b px-4 py-3 flex items-center justify-between">
-        <div>
-          <h2 className="font-medium text-sm text-gray-800">Đang nói chuyện</h2>
-          <p className="text-xs text-gray-500">
-            Còn {minutesLeft}:{secondsLeft.toString().padStart(2, "0")}
-          </p>
+      <div className="bg-white border-b px-4 py-3">
+        <div className="flex items-center justify-between mb-2">
+          <div>
+            <h2 className="font-semibold text-sm text-gray-800">
+              Nói Tiếng Việt
+            </h2>
+            <p className="text-xs text-gray-500">
+              Còn {minutesLeft}:{secondsLeft.toString().padStart(2, "0")}
+            </p>
+          </div>
+          <button
+            onClick={handleEndSession}
+            className="text-xs px-3 py-1 border border-red-200 text-red-600 rounded-md hover:bg-red-50"
+          >
+            Kết thúc
+          </button>
         </div>
-        <button
-          onClick={handleEndSession}
-          className="text-xs px-3 py-1 border border-red-200 text-red-600 rounded-md hover:bg-red-50"
-        >
-          Kết thúc
-        </button>
+
+        {/* Accent selector */}
+        <div className="flex gap-1">
+          {Object.entries(VOICES).map(([key, v]) => (
+            <button
+              key={key}
+              onClick={() => setSelectedAccent(key)}
+              className={`flex-1 text-xs py-1.5 rounded-md font-medium transition-colors ${
+                selectedAccent === key
+                  ? "bg-emerald-600 text-white"
+                  : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+              }`}
+            >
+              {v.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Messages */}
@@ -232,26 +275,36 @@ export default function ChatInterface({
       </div>
 
       {/* Input area */}
-      <div className="bg-white border-t px-4 py-3">
-        <div className="flex items-center gap-3">
-          <input
-            type="text"
-            value={inputText}
-            onChange={(e) => setInputText(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
-                e.preventDefault();
-                sendMessage(inputText);
-              }
-            }}
-            placeholder="Gõ tiếng Việt..."
-            className="flex-1 px-3 py-2 border rounded-lg text-sm"
-            disabled={loading || playingAudio}
-          />
+      <div className="bg-white border-t px-4 py-4">
+        <div className="flex flex-col items-center gap-3">
           <VoiceRecorder
             onTranscript={handleVoiceTranscript}
             disabled={loading || playingAudio}
           />
+
+          <div className="flex items-center gap-2 w-full">
+            <input
+              type="text"
+              value={inputText}
+              onChange={(e) => setInputText(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault();
+                  sendMessage(inputText);
+                }
+              }}
+              placeholder="...hoặc gõ tại đây"
+              className="flex-1 px-3 py-2 border rounded-lg text-sm"
+              disabled={loading || playingAudio}
+            />
+            <button
+              onClick={() => sendMessage(inputText)}
+              disabled={loading || playingAudio || !inputText.trim()}
+              className="px-4 py-2 bg-emerald-600 text-white text-sm rounded-lg disabled:opacity-40 hover:bg-emerald-700"
+            >
+              Gửi
+            </button>
+          </div>
         </div>
       </div>
     </>
