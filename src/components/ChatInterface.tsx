@@ -58,8 +58,17 @@ export default function ChatInterface({
   }, []);
 
   const ttsAbortRef = useRef<AbortController | null>(null);
+  const lastTTSTime = useRef<number>(0);
 
   async function playTTS(text: string) {
+    // Enforce minimum 3s gap between TTS calls to avoid 429
+    const now = Date.now();
+    const elapsed = now - lastTTSTime.current;
+    if (elapsed < 3000) {
+      await new Promise((r) => setTimeout(r, 3000 - elapsed));
+    }
+    lastTTSTime.current = Date.now();
+
     // Cancel any in-flight TTS request
     if (ttsAbortRef.current) {
       ttsAbortRef.current.abort();
@@ -160,7 +169,6 @@ export default function ChatInterface({
           ...prev,
           { role: "assistant", content: reply },
         ]);
-        playTTS(reply);
 
         await fetch("/api/usage", {
           method: "POST",
@@ -174,7 +182,6 @@ export default function ChatInterface({
       }
 
       setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
-      playTTS(reply);
     } catch (error) {
       console.error("Chat error:", error);
       setMessages((prev) => [

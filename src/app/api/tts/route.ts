@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
     let response: Response | null = null;
     for (let attempt = 0; attempt < 3; attempt++) {
       if (attempt > 0) {
-        await new Promise((r) => setTimeout(r, 1500 * attempt));
+        await new Promise((r) => setTimeout(r, 3000 * attempt));
       }
       response = await fetch(
         "https://api.vieneu.io/api/v1/free/audio/speech",
