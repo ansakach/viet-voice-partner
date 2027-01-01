@@ -53,12 +53,26 @@ export default function ChatInterface({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  function cleanTextForTTS(text: string): string {
+    // Remove emojis and symbols
+    let cleaned = text.replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F1E0}-\u{1F1FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{FE00}-\u{FE0F}\u{1F900}-\u{1F9FF}\u{1FA00}-\u{1FA6F}\u{1FA70}-\u{1FAFF}\u{200D}\u{20E3}]/gu, "");
+    // Remove markdown-style formatting
+    cleaned = cleaned.replace(/[*_~`#]/g, "");
+    // Remove dashes used as bullets or separators (but keep hyphens in words)
+    cleaned = cleaned.replace(/\s[-–—]\s/g, ", ");
+    cleaned = cleaned.replace(/^[-–—]\s/gm, "");
+    // Clean up extra spaces
+    cleaned = cleaned.replace(/\s{2,}/g, " ").trim();
+    return cleaned;
+  }
+
   function playTTS(text: string) {
     if (!("speechSynthesis" in window)) {
       return;
     }
     setPlayingAudio(true);
-    const utterance = new SpeechSynthesisUtterance(text);
+    const cleaned = cleanTextForTTS(text);
+    const utterance = new SpeechSynthesisUtterance(cleaned);
     utterance.lang = "vi-VN";
     utterance.rate = 0.85;
     utterance.onend = () => setPlayingAudio(false);
