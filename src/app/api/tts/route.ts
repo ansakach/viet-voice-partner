@@ -28,31 +28,33 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Retry with backoff for rate limiting (429)
-    let response: Response | null = null;
-    for (let attempt = 0; attempt < 3; attempt++) {
-      if (attempt > 0) {
-        await new Promise((r) => setTimeout(r, 3000 * attempt));
-      }
-      response = await fetch(
-        "https://api.vieneu.io/api/v1/free/audio/speech",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ input: cleaned, voice: voiceId }),
-        }
+    const apiKey = process.env.VIENEU_API_KEY;
+    if (!apiKey) {
+      console.error("VIENEU_API_KEY is not set");
+      return NextResponse.json(
+        { error: "TTS not configured", detail: "VIENEU_API_KEY missing" },
+        { status: 500 }
       );
-      if (response.status !== 429) break;
-      console.warn(`VieNeu TTS rate limited, retry ${attempt + 1}/3`);
     }
 
-    if (!response || !response.ok) {
-      const errText = response ? await response.text() : "No response";
-      const status = response?.status || 500;
-      console.error("VieNeu TTS error:", status, errText);
+    const response = await fetch(
+      "https://api.vieneu.io/api/v1/audio/speech",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify({ input: cleaned, voice: voiceId }),
+      }
+    );
+
+    if (!response.ok) {
+      const errText = await response.text();
+      console.error("VieNeu TTS error:", response.status, errText);
       return NextResponse.json(
         { error: "TTS failed", detail: errText },
-        { status }
+        { status: response.status }
       );
     }
 
