@@ -57,14 +57,29 @@ export default function ChatInterface({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const ttsAbortRef = useRef<AbortController | null>(null);
+
   async function playTTS(text: string) {
+    // Cancel any in-flight TTS request
+    if (ttsAbortRef.current) {
+      ttsAbortRef.current.abort();
+    }
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+    }
+
     setPlayingAudio(true);
+    const controller = new AbortController();
+    ttsAbortRef.current = controller;
+
     try {
       const voice = VOICES[selectedAccent]?.id || "ban-mai";
       const res = await fetch("/api/tts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text, voice }),
+        signal: controller.signal,
       });
 
       if (!res.ok) {
@@ -75,11 +90,6 @@ export default function ChatInterface({
 
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
-
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current = null;
-      }
 
       const audio = new Audio(url);
       audioRef.current = audio;
@@ -98,7 +108,9 @@ export default function ChatInterface({
         URL.revokeObjectURL(url);
       });
     } catch (error) {
-      console.error("TTS error:", error);
+      if ((error as Error).name !== "AbortError") {
+        console.error("TTS error:", error);
+      }
       setPlayingAudio(false);
     }
   }
@@ -261,6 +273,18 @@ export default function ChatInterface({
               }`}
             >
               {msg.content}
+              {msg.role === "assistant" && (
+                <button
+                  onClick={() => playTTS(msg.content)}
+                  disabled={playingAudio || loading}
+                  className="mt-1 block text-emerald-500 hover:text-emerald-700 disabled:text-gray-300"
+                  title="Nghe lại"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
+                    <path d="M11.553 3.064A.75.75 0 0112 3.75v16.5a.75.75 0 01-1.255.555L5.46 16H2.75A1.75 1.75 0 011 14.25v-4.5C1 8.784 1.784 8 2.75 8h2.71l5.285-4.805a.75.75 0 01.808-.131zM14.47 6.22a.75.75 0 011.06 0c2.1 2.1 2.1 5.5 0 7.6a.75.75 0 01-1.06-1.06 3.872 3.872 0 000-5.48.75.75 0 010-1.06zm3.18-2.12a.75.75 0 011.06 0c3.85 3.85 3.85 10.1 0 13.95a.75.75 0 01-1.06-1.06 8.372 8.372 0 000-11.83.75.75 0 010-1.06z"/>
+                  </svg>
+                </button>
+              )}
             </div>
           </div>
         ))}

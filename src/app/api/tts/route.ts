@@ -28,21 +28,31 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const response = await fetch(
-      "https://api.vieneu.io/api/v1/free/audio/speech",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ input: cleaned, voice: voiceId }),
+    // Retry with backoff for rate limiting (429)
+    let response: Response | null = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      if (attempt > 0) {
+        await new Promise((r) => setTimeout(r, 1500 * attempt));
       }
-    );
+      response = await fetch(
+        "https://api.vieneu.io/api/v1/free/audio/speech",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ input: cleaned, voice: voiceId }),
+        }
+      );
+      if (response.status !== 429) break;
+      console.warn(`VieNeu TTS rate limited, retry ${attempt + 1}/3`);
+    }
 
-    if (!response.ok) {
-      const errText = await response.text();
-      console.error("VieNeu TTS error:", response.status, errText);
+    if (!response || !response.ok) {
+      const errText = response ? await response.text() : "No response";
+      const status = response?.status || 500;
+      console.error("VieNeu TTS error:", status, errText);
       return NextResponse.json(
         { error: "TTS failed", detail: errText },
-        { status: response.status }
+        { status }
       );
     }
 
